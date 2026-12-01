@@ -8,6 +8,21 @@
 <style>
   #typeTabs .btn-line{border:1px solid rgba(255,255,255,.3);color:#E7EBF5;background:transparent}
   #typeTabs .btn-dark{background:linear-gradient(135deg,#D8A94E,#C79A3F);color:#0A1128;border:0}
+
+.mk-hero{position:relative;border-radius:24px;overflow:hidden;padding:40px 42px;margin-bottom:26px;background:linear-gradient(90deg,rgba(5,11,28,.94) 0%,rgba(5,11,28,.72) 55%,rgba(5,11,28,.35)),url('images/chart-backdrop.webp') center/cover;border:1px solid rgba(245,181,68,.3);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.mk-hero h1{color:#fff;font-size:40px;line-height:1.12;margin:8px 0 10px}
+.mk-hero .sub{color:#C7D2F0;font-size:16px;max-width:620px;line-height:1.65}
+.mk-live{display:inline-flex;align-items:center;gap:8px;color:#16C784;font-size:12px;font-weight:800;letter-spacing:.18em}
+.mk-live i{width:9px;height:9px;border-radius:50%;background:#16C784;box-shadow:0 0 12px #16C784;animation:mkPulse 1.6s infinite}
+@keyframes mkPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.mk-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.mk-search{flex:1;min-width:220px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:12px 20px;color:#fff;font-size:15px;outline:none}
+.mk-search:focus{border-color:#F5B544}
+#typeTabs .btn{border-radius:999px!important;padding:10px 18px!important;font-weight:800}
+.mkt-card{background:linear-gradient(160deg,#101D42,#070D1D 72%)!important;border-radius:20px!important;padding:22px!important;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.mkt-card:hover{transform:translateY(-6px);border-color:rgba(245,181,68,.6)!important;box-shadow:0 26px 56px rgba(0,0,0,.5)!important}
+.mkt-feat{border-color:rgba(245,181,68,.7)!important;background:linear-gradient(160deg,rgba(245,181,68,.14),#070D1D 72%)!important}
+@media(max-width:760px){.mk-hero{padding:28px 24px}.mk-hero h1{font-size:29px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -32,9 +47,15 @@
     </div>
   </aside>
   <main class="main">
-    <h1>Instruments &amp; Live Spreads</h1>
-    <p class="sub">Every instrument available on your Oryx account, with live bid/ask prices. Prices refresh every second.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px" id="typeTabs"></div>
+    <div class="mk-hero">
+      <span class="mk-live"><i></i>LIVE FEED</span>
+      <h1>Instruments &amp; Live Spreads</h1>
+      <p class="sub">Every instrument available on your Oryx account, with live bid/ask prices refreshing every second. Gold <b style="color:#F5B544" data-goldpx>—</b> right now.</p>
+    </div>
+    <div class="mk-tools">
+      <input class="mk-search" id="mkSearch" placeholder="Search symbol or name… e.g. XAUUSD, Gold, EUR" oninput="render()">
+      <div style="display:flex;gap:10px;flex-wrap:wrap" id="typeTabs"></div>
+    </div>
     <div id="cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px"></div>
     <p style="color:#7C88A8;font-size:13px;margin-top:18px">Spreads are shown in points and float with market conditions. Contract size and leverage (up to 1:1000) apply per your account type.</p>
   </main>
@@ -127,10 +148,10 @@
   document.getElementById('typeTabs').innerHTML = types.map(t => `<button class="btn ${t==='All'?'btn-dark':'btn-line'} btn-sm" onclick="setF('${t}',this)">${t}</button>`).join('');
   function setF(t, el){ filter = t; document.querySelectorAll('#typeTabs .btn').forEach(b => { b.className = 'btn btn-line btn-sm'; }); el.className = 'btn btn-dark btn-sm'; render(); }
   function render(){
-    document.getElementById('cards').innerHTML = INSTRUMENTS.filter(i => filter === 'All' || i.type === filter).map(i => {
+    document.getElementById('cards').innerHTML = INSTRUMENTS.filter(i => (filter === 'All' || i.type === filter) && (!(document.getElementById('mkSearch')||{}).value || (i.symbol + ' ' + i.name).toLowerCase().includes(document.getElementById('mkSearch').value.trim().toLowerCase()))).map(i => {
       const cp = Oryx.changePct(i.symbol);
       const pts = (i.spread / Math.pow(10, -i.digits + 1)).toFixed(1);
-      return `<div class="mkt-card" style="background:#0D1633;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.35)">
+      return `<div class="mkt-card${i.symbol==='XAUUSD'?' mkt-feat':''}" style="background:#0D1633;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.35)">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
           <div><b style="color:#fff;font-size:18px">${i.symbol}</b><div style="color:#7C88A8;font-size:12.5px">${i.name}</div></div>
           <span class="pill b" style="background:rgba(78,168,255,.15);color:#4EA8FF;border:1px solid rgba(78,168,255,.4)">${i.type}</span>
