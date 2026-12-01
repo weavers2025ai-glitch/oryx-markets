@@ -461,4 +461,4 @@ body.dark-page .tag{background:rgba(216,169,78,.16);color:#F5B544}
 
 .main-nav a.nav-active{color:#F5B544 !important;font-weight:800;border-bottom:2px solid #F5B544}
 
-#site-header{position:sticky;top:0;z-index:60}
+#site-header{position:fixed;top:0;left:0;right:0;z-index:60}

@@ -67,7 +67,7 @@
     <a href="${root}trade.html"><span>📈</span>Trade</a>
     <a href="${u ? root + 'dashboard.html' : root + 'login.html'}"><span>👤</span>${u ? 'Dashboard' : 'Log In'}</a>
   </nav>`;
-  const h = document.getElementById('site-header'); if (h) h.innerHTML = header;
+  const h = document.getElementById('site-header'); if (h) { h.innerHTML = header; const fit = () => { document.body.style.paddingTop = h.offsetHeight + 'px'; }; fit(); window.addEventListener('resize', fit); }
   const curPage = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   document.querySelectorAll('.main-nav a').forEach(a => {
     const p = (a.getAttribute('href') || '').split('/').pop().toLowerCase();
