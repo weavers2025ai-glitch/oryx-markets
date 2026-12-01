@@ -64,6 +64,28 @@
 .ib-feat h3{color:#fff;font-size:17.5px;margin-bottom:8px}.ib-feat p{color:#C7D2F0;font-size:14.5px;line-height:1.65}
 @media(max-width:900px){.ib-strip,.ib-streams,.ib-who,.ib-feats{grid-template-columns:1fr}}
 
+
+.ib-hero{background:linear-gradient(180deg,rgba(5,11,28,.72),rgba(5,11,28,.88)),url('images/chart-backdrop.webp') center/cover;padding:96px 0 72px;position:relative;overflow:hidden}
+.ib-hero:before{content:"";position:absolute;inset:8% 30% auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(245,181,68,.22),transparent 65%);filter:blur(30px);pointer-events:none}
+.ib-hero .wrap{position:relative;z-index:1}
+.ib-hero h2{font-size:54px!important;line-height:1.08!important;letter-spacing:-.01em}
+.ib-card{background:linear-gradient(160deg,rgba(18,34,78,.82),rgba(10,17,40,.88));backdrop-filter:blur(12px);border-radius:24px;padding:30px;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.ib-strip div{background:rgba(255,255,255,.06);backdrop-filter:blur(8px);padding:24px}
+.ib-strip b{font-size:34px}
+.ib-step,.ib-stream,.ib-tier,.ib-feat{border-radius:22px;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.ib-step:hover,.ib-stream:hover,.ib-tier:hover,.ib-feat:hover{transform:translateY(-7px);border-color:rgba(245,181,68,.6);box-shadow:0 26px 56px rgba(10,17,40,.35)}
+.ib-step .n{width:52px;height:52px;font-size:21px;background:radial-gradient(circle at 32% 28%,#FFD98A,#F5B544 58%,#E8890C);box-shadow:0 12px 28px rgba(245,181,68,.35)}
+.ib-tier{padding:34px 28px}
+.ib-tier .price{font-size:44px}
+.ib-tier.hot{transform:translateY(-12px);border:2px solid #F5B544;box-shadow:0 34px 80px rgba(245,181,68,.18)}
+.ib-tier.hot:hover{transform:translateY(-18px)}
+.ib-calc,.ib-apply{background:linear-gradient(160deg,rgba(16,29,66,.9),rgba(7,13,29,.94)),url('images/chart-backdrop.webp') center/cover;border:1px solid rgba(245,181,68,.3);border-radius:24px;padding:36px;box-shadow:0 34px 80px rgba(0,0,0,.45)}
+.ib-out div{background:rgba(245,181,68,.08);border-color:rgba(245,181,68,.35);padding:20px}
+.ib-out b{font-size:30px}
+.ib-faq details{background:rgba(255,255,255,.04);border-radius:16px;padding:20px 24px}
+.ib-ic{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;color:#F5B544;background:rgba(245,181,68,.12);border:1px solid rgba(245,181,68,.45);margin-bottom:16px}
+.ib-ic svg{width:29px;height:29px}
+@media(max-width:900px){.ib-hero h2{font-size:36px!important}.ib-tier.hot{transform:none}.ib-tier.hot:hover{transform:translateY(-6px)}}
 </style>
 </head>
 <body data-root="" class="dark-page">
@@ -160,17 +182,17 @@
   <div class="wrap">
     <div class="sec-head"><div class="kicker">Who It's For</div><h2 style="color:#fff">One Programme, Three Ways to Partner</h2></div>
     <div class="ib-who">
-      <div class="ib-feat"><h3>🤝 Introducing Broker</h3><p>You bring traders directly — from your office, community or personal network — and earn on their volume.</p></div>
-      <div class="ib-feat"><h3>👑 Master IB</h3><p>You recruit and manage sub-IBs, earning on your own clients plus an override on your whole network.</p></div>
-      <div class="ib-feat"><h3>🎓 Educators &amp; Signal Providers</h3><p>You teach or publish analysis. Your students trade with Oryx and you earn from the volume they trade.</p></div>
+      <div class="ib-feat"><span class="ib-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/></svg></span><h3>Introducing Broker</h3><p>You bring traders directly — from your office, community or personal network — and earn on their volume.</p></div>
+      <div class="ib-feat"><span class="ib-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9"/></svg></span><h3>Master IB</h3><p>You recruit and manage sub-IBs, earning on your own clients plus an override on your whole network.</p></div>
+      <div class="ib-feat"><span class="ib-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span><h3>Educators &amp; Signal Providers</h3><p>You teach or publish analysis. Your students trade with Oryx and you earn from the volume they trade.</p></div>
     </div>
     <div class="ib-feats" style="margin-top:20px">
-      <div class="ib-feat"><h3>📊 Real-Time IB Dashboard</h3><p>Clients, deposits, lots and earnings per account — filter by day, week or month.</p></div>
-      <div class="ib-feat"><h3>🔗 Tracking Links &amp; IB Code</h3><p>Create links per campaign or channel to see which source brings clients who actually trade.</p></div>
-      <div class="ib-feat"><h3>🌐 Multi-Level Sub-IBs</h3><p>Build your own network of sub-IBs and earn an override on the volume they bring in.</p></div>
-      <div class="ib-feat"><h3>⚡ Fast Payouts</h3><p>Payout speed above all — IB withdrawals use the same fast rails as client withdrawals.</p></div>
-      <div class="ib-feat"><h3>🎨 Marketing Materials</h3><p>Banners, landing pages and copy ready for your site, channel or social pages.</p></div>
-      <div class="ib-feat"><h3>🧑‍💼 Dedicated Partner Manager</h3><p>One named contact for onboarding, rate reviews, client issues and payout questions.</p></div>
+      <div class="ib-feat"><span class="ib-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><h3>Real-Time IB Dashboard</h3><p>Clients, deposits, lots and earnings per account — filter by day, week or month.</p></div>
+      <div class="ib-feat"><span class="ib-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-2 2M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l2-2"/></svg></span><h3>Tracking Links &amp; IB Code</h3><p>Create links per campaign or channel to see which source brings clients who actually trade.</p></div>
+      <div class="ib-feat"><span class="ib-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><h3>Multi-Level Sub-IBs</h3><p>Build your own network of sub-IBs and earn an override on the volume they bring in.</p></div>
+      <div class="ib-feat"><span class="ib-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span><h3>Fast Payouts</h3><p>Payout speed above all — IB withdrawals use the same fast rails as client withdrawals.</p></div>
+      <div class="ib-feat"><span class="ib-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/></svg></span><h3>Marketing Materials</h3><p>Banners, landing pages and copy ready for your site, channel or social pages.</p></div>
+      <div class="ib-feat"><span class="ib-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><h3>Dedicated Partner Manager</h3><p>One named contact for onboarding, rate reviews, client issues and payout questions.</p></div>
     </div>
   </div>
 </section>
